@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARBOR HACKATHON 2025 – Igniting Innovation in Young Minds</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+        
+        .countdown-box {
+            background-color: rgba(255,255,255,0.15);
+            backdrop-filter: blur(5px);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 25px;
+            height: 100%;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+        @keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+    <div class="flex items-center space-x-3">
+      <img src="https://placehold.co/40x40" alt="Logo" class="h-10">
+      <span class="text-xl font-bold text-blue-700">Arbor Hackathon</span>
+    </div>
+    <div class="hidden md:flex space-x-6 items-center font-medium">
+      <a href="#about" class="text-gray-600 hover:text-blue-600 transition">About</a>
+      <a href="#why-participate" class="text-gray-600 hover:text-blue-600 transition">Why Participate</a>
+      <a href="#schedule" class="text-gray-600 hover:text-blue-600 transition">Schedule</a>
+      <a href="#themes" class="text-gray-600 hover:text-blue-600 transition">Themes</a>
+      <a href="#prizes" class="text-gray-600 hover:text-blue-600 transition">Prizes</a>
+      <a href="#register" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">Register</a>
+    </div>
+    <div class="md:hidden">
+      <button id="mobile-menu-button" class="text-gray-600 focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor"
+             viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+    <!-- Hero Section -->
+<section class="relative text-white py-24 bg-cover bg-center bg-no-repeat"
+         style="background-image: linear-gradient(rgba(2, 8, 24, 0.7), rgba(15, 34, 87, 0.7)), url('https://plus.unsplash.com/premium_photo-1661882403999-46081e67c401?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y29tcHV0ZXIlMjBjb2Rpbmd8ZW58MHx8MHx8fDA%3D');">
+  <div class="container mx-auto px-6 text-center">
+    <h1 class="text-5xl font-extrabold mb-4 fade-in-up">ARBOR HACKATHON 2025</h1>
+    <h2 class="text-2xl font-medium mb-6 fade-in-up">Igniting Innovation in Young Minds</h2>
+    <p class="max-w-3xl mx-auto text-lg mb-10 fade-in-up">Join us for a dynamic two-day challenge where students craft real-world tech solutions through creativity and collaboration.</p>
+    <div class="flex flex-col md:flex-row justify-center gap-4 fade-in-up">
+      <a href="#register" class="bg-yellow-400 text-blue-900 font-bold px-8 py-3 rounded-full hover:bg-yellow-300 transition transform hover:scale-105">Register Now</a>
+      <a href="#about" class="border-2 border-white text-white font-semibold px-8 py-3 rounded-full hover:bg-white hover:text-blue-900 transition transform hover:scale-105">Learn More</a>
+    </div>
+
+    <!-- Countdown -->
+    <div class="mt-16 fade-in-up">
+      <h3 class="text-xl mb-4">Event starts in:</h3>
+      <div class="flex justify-center gap-4">
+        <div class="countdown-box rounded-lg p-3 text-center bg-white/20 backdrop-blur text-white">
+          <div class="text-3xl font-bold" id="days">00</div>
+          <div class="text-sm">Days</div>
+        </div>
+        <div class="countdown-box rounded-lg p-3 text-center bg-white/20 backdrop-blur text-white">
+          <div class="text-3xl font-bold" id="hours">00</div>
+          <div class="text-sm">Hours</div>
+        </div>
+        <div class="countdown-box rounded-lg p-3 text-center bg-white/20 backdrop-blur text-white">
+          <div class="text-3xl font-bold" id="minutes">00</div>
+          <div class="text-sm">Minutes</div>
+        </div>
+        <div class="countdown-box rounded-lg p-3 text-center bg-white/20 backdrop-blur text-white">
+          <div class="text-3xl font-bold" id="seconds">00</div>
+          <div class="text-sm">Seconds</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">About The Event</h2>
+            
+            <div class="flex flex-col lg:flex-row gap-10">
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aGFja2F0aG9ufGVufDB8fDB8fHww" alt="Students collaborating on a tech project in a classroom setting" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-semibold mb-4 text-blue-700">Organized by:</h3>
+                        <p class="text-gray-700 mb-6">Computer Science Department, Arbor International School</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-blue-600 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold">Date & Time</h4>
+                                    <p class="text-gray-600">August 29 & 30, 2025 • 8:30 AM – 4:30 PM</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-blue-600 mr-2 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold">Venue</h4>
+                                    <p class="text-gray-600">ICT Lab & Dance Room, Arbor International School</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-2xl font-semibold mb-4 text-blue-700">Tracks</h3>
+                        <div class="flex flex-wrap gap-4">
+                            <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full">
+                                Track 1 (Junior): Classes 6–9
+                            </div>
+                            <div class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full">
+                                Track 2 (Senior): Classes 10–12
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-semibold mb-2">Team Requirements</h4>
+                            <ul class="space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    1 to 3 students per team
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    At least one girl member encouraged
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Up to 3 ideas per team
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Participate Section -->
+    <section id="why-participate" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Why Participate?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Ignite Innovation</h3>
+                    <p class="text-gray-600">Spark your creative potential and develop groundbreaking solutions to real-world problems.</p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Hands-on Learning</h3>
+                    <p class="text-gray-600">Gain practical experience with cutting-edge technologies and methodologies.</p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Teamwork & Leadership</h3>
+                    <p class="text-gray-600">Develop essential collaboration and leadership skills that will serve you for life.</p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Recognition & Prizes</h3>
+                    <p class="text-gray-600">Win exciting prizes and gain recognition for your innovative solutions.</p>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Networking</h3>
+                    <p class="text-gray-600">Connect with like-minded peers, educators, and industry professionals.</p>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Future-ready Skills</h3>
+                    <p class="text-gray-600">Acquire skills that will prepare you for the careers of tomorrow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Event Schedule</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Day 1 -->
+                <h3 class="text-2xl font-semibold mb-6 text-blue-700">🗓️ Day 1 – August 29, 2025 (Friday)</h3>
+                <div class="space-y-4 relative">
+                    <!-- Timeline items -->
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">08:30 AM – Registration</h4>
+                            <p class="text-gray-600">Check-in and receive your event materials.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">09:00 AM – Inauguration</h4>
+                            <p class="text-gray-600">Official kickoff with welcome speeches and event overview.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">09:30 AM – Theme Orientation</h4>
+                            <p class="text-gray-600">Detailed explanation of challenge themes and judging criteria.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">11:00 AM – Mentorship Round 1</h4>
+                            <p class="text-gray-600">Initial brainstorming session with expert mentors.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">02:00 PM – Prototype Development Begins</h4>
+                            <p class="text-gray-600">Teams start working on their solutions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">03:30 PM – Mentorship Round 2</h4>
+                            <p class="text-gray-600">Refinement session with mentors.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold">04:30 PM – Wrap-up</h4>
+                            <p class="text-gray-600">End of Day 1 activities.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Day 2 -->
+                <h3 class="text-2xl font-semibold mt-16 mb-6 text-blue-700">🗓️ Day 2 – August 30, 2025 (Saturday)</h3>
+                <div class="space-y-4 relative">
+                    <!-- Timeline items -->
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">08:30 AM – Setup</h4>
+                            <p class="text-gray-600">Prepare your project spaces for presentations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">09:00 AM – Final Touches</h4>
+                            <p class="text-gray-600">Last-minute refinements to your projects.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">11:00 AM – Final Presentations</h4>
+                            <p class="text-gray-600">Present your solutions to judges and peers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">02:30 PM – Last Refinements</h4>
+                            <p class="text-gray-600">Address any feedback from presentations.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 pb-6">
+                            <h4 class="font-semibold">04:15 PM – Judging Starts</h4>
+                            <p class="text-gray-600">Judges evaluate all projects.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item flex items-start relative">
+                        <div class="bg-blue-600 rounded-full p-2 mr-4 relative z-10">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold">07:30 PM – Conclusion</h4>
+                            <p class="text-gray-600">Closing ceremony and prize distribution.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guidelines Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Guidelines</h2>
+            
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-md">
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 flex items-center justify-center mr-3 mt-1">
+                            <span>1</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Teams must belong to the same track</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 flex items-center justify-center mr-3 mt-1">
+                            <span>2</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">1–3 members per team (encourage at least one girl member)</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 flex items-center justify-center mr-3 mt-1">
+                            <span>3</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Up to 3 ideas per team</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 flex items-center justify-center mr-3 mt-1">
+                            <span>4</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Bring your own laptops/internet</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 flex items-center justify-center mr-3 mt-1">
+                            <span>5</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Hardware allowed (but bring your own materials)</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 flex items-center justify-center mr-3 mt-1">
+                            <span>6</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Mentorship will be provided</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="bg-blue-100 text-blue-800 rounded-full h-6 w-6 flex items-center justify-center mr-3 mt-1">
+                            <span>7</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Phones allowed at your own risk</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Judging Criteria Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Judging Criteria</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Innovation & Creativity – 30%</h3>
+                            <p class="text-gray-600">Originality of the idea and creative approach to problem-solving.</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Relevance to Theme – 20%</h3>
+                            <p class="text-gray-600">How well the solution addresses the chosen theme.</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Feasibility & Practicality – 20%</h3>
+                            <p class="text-gray-600">Practical implementation and feasibility of the solution.</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Presentation & Communication – 15%</h3>
+                            <p class="text-gray-600">Clarity of explanation and quality of presentation.</p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Teamwork & Collaboration – 15%</h3>
+                            <p class="text-gray-600">Evidence of effective teamwork and collaboration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Themes Section -->
+    <section id="themes" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Themes</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <div class="text-blue-600 mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Agriculture, FoodTech & Rural Development</h3>
+                    <p class="text-gray-600">Innovations for sustainable farming, food technology, and rural community development.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <div class="text-blue-600 mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Disaster Management</h3>
+                    <p class="text-gray-600">Solutions for preparedness, response, and recovery from natural and man-made disasters.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <div class="text-blue-600 mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Fitness & Sports</h3>
+                    <p class="text-gray-600">Technological advancements in health, fitness, and athletic performance.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <div class="text-blue-600 mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Heritage & Culture</h3>
+                    <p class="text-gray-600">Preservation and promotion of cultural heritage through innovative technologies.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <div class="text-blue-600 mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Miscellaneous</h3>
+                    <p class="text-gray-600">Finance, Hospitality, Entertainment, and other innovative domains.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <div class="text-blue-600 mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Smart Education</h3>
+                    <p class="text-gray-600">Innovations in educational technology and learning methodologies.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <div class="text-blue-600 mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Travel & Tourism</h3>
+                    <p class="text-gray-600">Technological solutions to enhance travel experiences and tourism industry.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer">
+                    <div class="text-blue-600 mb-3">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Transportation & Logistics</h3>
+                    <p class="text-gray-600">Innovations in movement of goods and people, supply chain optimization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes Section -->
+    <section id="prizes" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Prizes</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 rounded-lg overflow-hidden">
+                        <thead class="bg-blue-600 text-white">
+                            <tr>
+                                <th class="py-3 px-4 text-left">Prize Tier</th>
+                                <th class="py-3 px-4 text-center">Track 2 (10–12)</th>
+                                <th class="py-3 px-4 text-center">Track 1 (6–9)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700">
+                            <tr class="border-t border-gray-200 bg-gray-50">
+                                <td class="py-3 px-4 font-semibold">1st Prize</td>
+                                <td class="py-3 px-4 text-center">₹7,000</td>
+                                <td class="py-3 px-4 text-center">₹5,000</td>
+                            </tr>
+                            <tr class="border-t border-gray-200">
+                                <td class="py-3 px-4 font-semibold">2nd Prize</td>
+                                <td class="py-3 px-4 text-center">₹5,000</td>
+                                <td class="py-3 px-4 text-center">₹4,000</td>
+                            </tr>
+                            <tr class="border-t border-gray-200 bg-gray-50">
+                                <td class="py-3 px-4 font-semibold">3rd Prize</td>
+                                <td class="py-3 px-4 text-center">₹3,000</td>
+                                <td class="py-3 px-4 text-center">₹3,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="mt-8 bg-blue-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800">Additional Benefits</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Certificates for all participants
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Exceptional projects may be invited for external exhibitions
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-16 bg-gray-50">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Registration</h2>
+
+    <div class="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+      <form name="submit-to-google-sheet" class="space-y-6">
+        <div>
+          <label class="block text-gray-700 font-medium mb-1" id="teamname">Team Name</label>
+          <input name="teamName" type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-medium mb-1" id="track">Track Selection</label>
+          <select name="track" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" id="track">
+            <option value="">Select Track</option>
+            <option value="track1">Track 1 (Junior): Classes 6–9</option>
+            <option value="track2">Track 2 (Senior): Classes 10–12</option>
+          </select>
+        </div>
+
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-xl font-semibold mb-4 text-blue-700">Team Leader Details</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-gray-700 font-medium mb-1" id="leader-name">Full Name</label>
+              <input name="leader-name" type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-medium mb-1" id="leader-email">Email</label>
+              <input name="leaderEmail" type="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-medium mb-1">Phone Number <span class="text-sm text-gray-400">(optional)</span></label>
+              <input name="leaderPhone" type="tel" placeholder="+91-1234567890" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-medium mb-1" id="leader-class">Class & Section</label>
+              <input name="leaderClass" type="text" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-xl font-semibold mb-4 text-blue-700">Team Member Details</h3>
+          <div class="space-y-4" id="team-members">
+            <div class="member bg-gray-50 p-4 rounded-md">
+              <div class="flex justify-between mb-2">
+                <span class="font-medium">Member 2</span>
+                <button type="button" class="text-red-500 text-sm">Remove</button>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-gray-600 text-sm mb-1" id="member-2-name">Full Name</label>
+                  <input type="text" name="memberName[]" class="w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                  <label class="block text-gray-600 text-sm mb-1" id="member-2-class">Class & Section</label>
+                  <input type="text" name="memberClass[]" class="w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                  <label class="block text-gray-600 text-sm mb-1">Phone Number <span class="text-xs text-gray-400">(optional)</span></label>
+                  <input type="tel" name="memberPhone[]" placeholder="+91-1234567890" class="w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="add-member" class="mt-3 text-blue-600 hover:text-blue-800 text-sm font-medium">+ Add Team Member</button>
+        </div>
+
+        <div class="border-t border-gray-200 pt-6">
+          <h3 class="text-xl font-semibold mb-4 text-blue-700">Idea Submissions</h3>
+          <p class="text-gray-600 mb-4">Please describe your ideas your team is considering (maximum 500 characters)</p>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-gray-700 font-medium mb-1" id="project">Idea 1</label>
+              <textarea name="idea1" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+              <p class="text-right text-sm text-gray-500">500 characters remaining</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6">
+          <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-md hover:bg-blue-700 transition font-medium">Submit Registration</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <img src="https://placehold.co/40x40" alt="Arbor International School logo" class="h-10 mr-3">
+                        <div>
+                            <h3 class="text-xl font-semibold">ARBOR HACKATHON 2025</h3>
+                            <p class="text-gray-400">Igniting Innovation in Young Minds</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0 items-center">
+                    <div>
+                        <h4 class="font-semibold mb-2">Organized by</h4>
+                        <p class="text-gray-400">Computer Science Department<br>Arbor International School</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-2">Contact</h4>
+                        <p class="text-gray-400">
+                            Email: codearbor@gmail.com<br>
+                        </p>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-blue-400 transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="hover:text-blue-400 transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="hover:text-blue-400 transition">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2025 Arbor International School. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        const eventDate = new Date('August 29, 2025 08:30:00').getTime();
+        
+        const countdown = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+            
+            if (distance < 0) {
+                clearInterval(countdown);
+                document.getElementById('days').innerHTML = '00';
+                document.getElementById('hours').innerHTML = '00';
+                document.getElementById('minutes').innerHTML = '00';
+                document.getElementById('seconds').innerHTML = '00';
+            }
+        }, 1000);
+        
+        // Add team member functionality
+        document.getElementById('add-member').addEventListener('click', function() {
+            const teamMembers = document.getElementById('team-members');
+            const memberCount = teamMembers.children.length + 1;
+            
+            if (memberCount <= 2) {
+                const newMember = document.createElement('div');
+                newMember.className = 'member bg-gray-50 p-4 rounded-md';
+                newMember.innerHTML = `
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium">Member ${memberCount}</span>
+                        <button type="button" class="text-red-500 text-sm remove-member">Remove</button>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-gray-600 text-sm mb-1">Full Name</label>
+                            <input type="text" class="w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-sm mb-1">Email</label>
+                            <input type="email" class="w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-600 text-sm mb-1">Class & Section</label>
+                            <input type="text" class="w-full px-3 py-1 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                `;
+                
+                teamMembers.appendChild(newMember);
+                
+                if (memberCount === 2) {
+                    document.getElementById('add-member').style.display = 'none';
+                }
+            }
+        });
+        
+        // Remove team member functionality (event delegation)
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-member')) {
+                const member = e.target.closest('.member');
+                member.remove();
+                
+                // Update remaining member numbers
+                const members = document.querySelectorAll('.member');
+                members.forEach((member, index) => {
+                    member.querySelector('span').textContent = `Member ${index + 1}`;
+                });
+                
+                document.getElementById('add-member').style.display = 'block';
+            }
+        });
+    
+const form = document.forms['submit-to-google-sheet'];
+const msgBox = document.createElement("div");
+
+msgBox.style.position = "fixed";
+msgBox.style.bottom = "20px";
+msgBox.style.right = "20px";
+msgBox.style.padding = "15px 25px";
+msgBox.style.borderRadius = "10px";
+msgBox.style.fontWeight = "bold";
+msgBox.style.zIndex = 10000;
+msgBox.style.fontSize = "16px";
+msgBox.style.color = "white";
+msgBox.style.display = "none";
+document.body.appendChild(msgBox);
+
+function showMessage(text, bgColor) {
+    msgBox.textContent = text;
+    msgBox.style.backgroundColor = bgColor;
+    msgBox.style.display = "block";
+    setTimeout(() => {
+        msgBox.style.display = "none";
+    }, 3000);
+}
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  showMessage("Submitting...", "#3498db");
+
+  fetch("https://script.google.com/macros/s/AKfycby4a77K2tc97mZq2o8fW7r68ky4dXPkt3MxvXDgOfamH5aSZABdJBiLAd8vK5HEHIjB/exec", {
+    method: 'POST',
+    body: new FormData(form)
+  })
+  .then(response => {
+    showMessage("Submitted Successfully!", "#2ecc71");
+    form.reset();
+  })
+  .catch(error => {
+    showMessage("Error submitting form!", "#e74c3c");
+    console.error("Submission failed", error);
+  });
+});
+</script>
+
+</body>
+</html>
